@@ -3,7 +3,7 @@
   Plugin Name: Constant Contact Forms by MailMunch
   Plugin URI: http://www.mailmunch.co
   Description: The ConstantContact plugin allows you to quickly and easily add signup forms for your ConstantContact lists. Popup, Embedded, Top Bar and a variety of different options available.
-  Version: 1.0.3
+  Version: 1.0.4
   Author: MailMunch
   Author URI: http://www.mailmunch.co
   License: GPL2
@@ -14,7 +14,7 @@
   require_once( plugin_dir_path( __FILE__ ) . 'inc/sidebar_widget.php' );
 
   define( 'CONSTANTCONTACT_MAILMUNCH_SLUG', "constantcontact-mailmunch");
-  define( 'CONSTANTCONTACT_MAILMUNCH_VER', "1.0.3");
+  define( 'CONSTANTCONTACT_MAILMUNCH_VER', "1.0.4");
   define( 'CONSTANTCONTACT_MAILMUNCH_URL', "www.mailmunch.co");
 
   // Create unique WordPress instance ID
@@ -322,7 +322,7 @@
         <div class="form-group">
           <input type="hidden" name="action" value="save_settings" />
 
-          <select name="mailmunch_data[site_id]">
+          <select name="cc_mm_data[site_id]">
             <?php foreach ($sites as $site) { ?>
             <option value="<?php echo $site->id ?>"><?php echo $site->name ?></option>
             <?php } ?>
@@ -378,12 +378,17 @@
       $current_user = wp_get_current_user();
 ?>
 
-<?php add_thickbox(); ?>
+<div id="signup-signin-box-overlay" onclick="hideSignupBox();" style="display: none;"></div>
 
 <div id="signup-signin-box" style="display:none;">
+  <a id="signup-signin-close" onclick="hideSignupBox();">
+    <img src="<?php echo plugins_url( 'img/close.png', __FILE__ ) ?>" />
+  </a>
+
   <div id="sign-up-form" class="<?php if (!$_POST || ($_POST["action"] != "sign_in" && $_POST["action"] != "unlink_account")) { ?> active<?php } ?>">
     <div class="form-container">
-      <p style="margin-bottom: 0px;">To activate your ConstantContact forms, we will now create your account on MailMunch (<a onclick="showWhyAccount();" id="why-account-btn">Why?</a>).</p>
+      <h2 class="modal-header">Sign Up</h2>
+      <p>To activate your ConstantContact forms, we will now create your account on MailMunch (<a onclick="showWhyAccount();" id="why-account-btn">Why?</a>).</p>
 
       <div id="why-account" class="alert alert-warning" style="display: none;">
         <h4>Why do I need a MailMunch account?</h4>
@@ -432,6 +437,7 @@
   </div>
 
   <div id="sign-in-form" class="<?php if ($_POST && ($_POST["action"] == "sign_in" || $_POST["action"] == "unlink_account")) { ?> active<?php } ?>">
+    <h2 class="modal-header">Sign In</h2>
     <p>Sign in using your email and password below.</p>
 
     <?php if ($_POST && $_POST["action"] == "sign_in") { ?>
