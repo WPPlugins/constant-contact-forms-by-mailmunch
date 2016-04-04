@@ -30,7 +30,7 @@ class Constantcontact_Mailmunch_Deactivator {
 	 * @since    2.0.0
 	 */
 	public static function deactivate() {
-
+    update_option('cc_mm_activation_redirect', 'true');
 	}
 
 }

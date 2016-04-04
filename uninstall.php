@@ -35,3 +35,6 @@ delete_option('cc_mm_site_id');
 delete_option('cc_mm_constantcontact_access_token');
 delete_option('cc_mm_constantcontact_list_id');
 delete_option('cc_mm_skip_onboarding');
+delete_option('cc_mm_activation_redirect');
+delete_option('cc_mm_activation_date');
+delete_option('cc_mm_dismiss_review_notice');
