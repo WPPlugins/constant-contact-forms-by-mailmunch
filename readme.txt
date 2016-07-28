@@ -1,9 +1,9 @@
 === Constant Contact Forms by MailMunch ===
 Contributors: mailmunch, lizgannes
-Tags: constant contact, Constant Contact form, Constant Contact Newsletter form, Constant Contact plugin, newsletter, newsletter form, newsletter form plugin, optin form, form, signup, signup forms, signup form, widget, email form, leads
+Tags: constant contact, constant contact form, constant contact newsletter, constant contact signup, constant contact signup form, constant contact widget, constantcontact, constant contact subscribe
 Requires at least: 3.0.1
-Tested up to: 4.5
-Stable tag: 2.0.4
+Tested up to: 4.6
+Stable tag: 2.0.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,6 +16,8 @@ The #1 Constant Contact plugin to get more email subscribers. Easily add Constan
 What is [Constant Contact](http://www.constantcontact.com/)? Constant Contact is one of the best email marketing tools. Signup up and see for yourself!
 
 [vimeo http://vimeo.com/117103275]
+
+> MailMunch is a standalone service that integrates with all web platforms including WordPress. MailMunch account will be required if you want to use the premium features.
 
 Our improved signup plugin for Constant Contact will proactively sign-up new subscribers to your newsletter list. Our forms offer the same basic features that Constant Contact's official plugin, but also much more. In addition to the Constant Contact form, analytics will help you track the number of form views and subscriptions.
 
@@ -52,10 +54,11 @@ This section describes how to install the plugin and get started using it.
 1. Unzip our archive and upload the entire `constantcontact-mailmunch` directory to your `/wp-content/plugins/` directory
 2. Activate the plugin through the 'Plugins' menu in WordPress
 3. Look for "Constant Contact" in the WordPress admin menu and click it
-4. Sign up and create your first optin form
-5. Choose the Constant Contact form type: Popover, Embedded or Top Bar
-6. Connect Constant Contact and choose a list
-7. Start collecting user emails and growing your subscriber list!
+4. Sign up or sign in to MailMunch account
+5. Create your first Constant Contact optin form
+6. Choose the Constant Contact form type: Popover, Embedded or Top Bar
+7. Connect Constant Contact and choose a list
+8. Start collecting user emails and growing your subscriber list!
 
 = Advanced =
 If you are using Wordpress v3.0 or higher, you can use the short-code given during the optin form creation. It will look something like this:
@@ -70,6 +73,9 @@ To learn more, just check out: [Constant Contact](http://www.constantcontact.com
 
 = Do I need to have a Constant Contact Account? =
 Yes, you can register for one for free at [Constant Contact](http://www.constantcontact.com/ "Constant Contact Signup").
+
+= Do I need a MailMunch account? =
+You will need a MailMunch account if you want to use any of our premium features. It's 100% free to sign up and you can have unlimited Constant Contact forms for free.
 
 = Do I need to have lists already set up in Constant Contact? =
 Yes, you have to have at least 1 list set up in Constant Contact. 
@@ -121,8 +127,26 @@ Why people use Constant Contact
 
 == Changelog ==
 
-= 2.0.0 =
+= Constant Contact Forms 2.0.5 =
+* Added new Constant Contact themes
+* Added date field and textarea field
+* Resize Constant Contact popups
+
+= Constant Contact Forms 2.0.4 =
+* Constant Contact  easy activation
+
+= Constant Contact Forms 2.0.3 =
+* Fixed Constant Contact typo
+
+= Constant Contact Forms 2.0.2 =
+* Improved Constant Contact Widget
+
+= Constant Contact Forms 2.0.1 =
+* Refactored Constant Contact Popup
+* Improved Constant Contact Form targeting
+
+= Constant Contact Forms 2.0.0 =
 * Brand new version with better user experience and stability improvements
 
-= 1.0.1 =
+= Constant Contact Forms 1.0.1 =
 * The first version of Constant Contact Forms WordPress plugin by MailMunch
