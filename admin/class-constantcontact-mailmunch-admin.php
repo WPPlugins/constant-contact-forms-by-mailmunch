@@ -194,7 +194,7 @@ class Constantcontact_Mailmunch_Admin {
 		}
 
 		if ($show_notice) {
-			$review_url = 'https://wordpress.org/support/view/plugin-reviews/'. CONSTANTCONTACT_MAILMUNCH_PLUGIN_DIRECTORY;
+			$review_url = 'https://wordpress.org/support/plugin/'. CONSTANTCONTACT_MAILMUNCH_PLUGIN_DIRECTORY. '/reviews/#new-post';
 			$dismiss_url = esc_url_raw( add_query_arg( CONSTANTCONTACT_MAILMUNCH_PREFIX. '_dismiss_review_notice', '1', admin_url() ) );
 
 			$review_message = '<div class="mailmunch-review-logo"><img src="'.plugins_url( 'admin/img/constantcontact_logo.png', dirname(__FILE__) ) .'" /></div>';
