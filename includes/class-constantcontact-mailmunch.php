@@ -16,10 +16,13 @@
 // Define some class constants.
 define( 'CONSTANTCONTACT_MAILMUNCH_URL', "http://wordpress.mailmunch.co" );
 define( 'CONSTANTCONTACT_MAILMUNCH_HOME_URL', "http://app.mailmunch.co" );
+define( 'CONSTANTCONTACT_MAILMUNCH_LANDING_PAGE_URL', "http://wordpress.mailmunch.co" );
+define( 'CONSTANTCONTACT_MAILMUNCH_PAGE_SERVICE_URL', "http://wordpress.page.co" );
 define( 'CONSTANTCONTACT_MAILMUNCH_SLUG', "constantcontact-mailmunch" );
 define( 'CONSTANTCONTACT_MAILMUNCH_PREFIX', 'cc_mm' );
+define( 'CONSTANTCONTACT_MAILMUNCH_POST_TYPE', 'mailmunch_page' );
 define( 'CONSTANTCONTACT_MAILMUNCH_PLUGIN_DIRECTORY', 'constant-contact-forms-by-mailmunch' );
-define( 'CONSTANTCONTACT_MAILMUNCH_VERSION', '2.0.6' );
+define( 'CONSTANTCONTACT_MAILMUNCH_VERSION', '2.0.7' );
 
 /**
  * The core plugin class.
@@ -104,8 +107,10 @@ class Constantcontact_Mailmunch {
 			$this->define_admin_hooks();
 		}
 		$this->define_public_hooks();
-
-
+		$landingPagesEnabled = get_option(CONSTANTCONTACT_MAILMUNCH_PREFIX. '_landing_pages_enabled');
+		if (empty($landingPagesEnabled) || $landingPagesEnabled == 'yes') {
+			$this->define_post_type();
+		}
 	}
 
 	/**
@@ -158,6 +163,12 @@ class Constantcontact_Mailmunch {
 		 * side of the site.
 		 */
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'public/class-constantcontact-mailmunch-public.php';
+		
+		/**
+		* The class responsible for defining landing page post type
+		*/
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-constantcontact-mailmunch-post-type.php';
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-constantcontact-mailmunch-rewrite.php';
 
 		$this->loader = new Constantcontact_Mailmunch_Loader();
 
@@ -206,6 +217,11 @@ class Constantcontact_Mailmunch {
 		$this->loader->add_action( 'wp_ajax_sign_up', $plugin_admin, 'sign_up' );
 		$this->loader->add_action( 'wp_ajax_sign_in', $plugin_admin, 'sign_in' );
 		$this->loader->add_action( 'wp_ajax_delete_widget', $plugin_admin, 'delete_widget' );
+		$this->loader->add_action( 'wp_ajax_delete_email', $plugin_admin, 'delete_email' );
+		$this->loader->add_action( 'wp_ajax_change_email_status', $plugin_admin, 'change_email_status' );
+		
+		// Dashboard
+		$this->loader->add_action( 'wp_dashboard_setup', $plugin_admin, 'dashboard_setup' );
 
 		// Settings link
 		$pluginBaseName = plugin_basename(__FILE__);
@@ -237,7 +253,31 @@ class Constantcontact_Mailmunch {
 
 		// Sidebar widget
 		$this->loader->add_action( 'widgets_init', $plugin_public, 'sidebar_widget' );
-
+	}
+	
+	/**
+	 * Register custom post type for Landing Pages
+	 *
+	 * @since    3.0.0
+	 * @access   private
+	 */
+	private function define_post_type() {
+		// Landing Page
+		$plugin_post_type = new Constantcontact_Mailmunch_Post_Type();
+		$this->loader->add_action('init', $plugin_post_type, 'create_post_type');
+		$this->loader->add_filter('template_include', $plugin_post_type, 'post_type_template');
+		$this->loader->add_filter('get_pages', $plugin_post_type, 'add_pages_to_dropdown', 10, 2);
+		$this->loader->add_filter('views_edit-'. CONSTANTCONTACT_MAILMUNCH_POST_TYPE, $plugin_post_type, 'post_type_desc');
+		$this->loader->add_action('add_meta_boxes', $plugin_post_type, 'post_meta_box', 10, 2);
+		$this->loader->add_action('save_post', $plugin_post_type, 'landing_page_save_meta', 10, 2 );
+		
+		$plugin_rewrite = new Constantcontact_Mailmunch_Rewrite();
+		$this->loader->add_action('init', $plugin_rewrite, 'init');
+		$this->loader->add_action('save_post', $plugin_rewrite, 'on_save_post');
+		$this->loader->add_action('wp_insert_post', $plugin_rewrite, 'on_wp_insert_post');
+		$this->loader->add_action('pre_get_posts', $plugin_rewrite, 'enable_front_page_landing_pages', 11);
+		$this->loader->add_filter('post_type_link', $plugin_rewrite, 'on_post_type_link');
+		$this->loader->add_filter('wp_unique_post_slug', $plugin_rewrite, 'on_wp_unique_post_slug', 10, 6);
 	}
 
 	/**

@@ -133,6 +133,18 @@ class Constantcontact_Mailmunch_Admin {
 		echo json_encode($this->mailmunch_api->deleteWidget($_POST['widget_id']));
 		exit;
 	}
+	
+	public function change_email_status() {
+		$this->initiate_api();
+		echo json_encode($this->mailmunch_api->changeEmailStatus($_POST['email_id'], $_POST['email_status']));
+		exit;
+	}
+	
+	public function delete_email() {
+		$this->initiate_api();
+		echo json_encode($this->mailmunch_api->deleteEmail($_POST['email_id']));
+		exit;
+	}
 
 	/**
 	 * Register menu for the admin area
@@ -142,8 +154,15 @@ class Constantcontact_Mailmunch_Admin {
 	public function menu() {
 		add_options_page( $this->integration_name, $this->integration_name, 'manage_options', CONSTANTCONTACT_MAILMUNCH_SLUG, array($this, 'get_dashboard_html'));
 		add_menu_page( $this->integration_name, $this->integration_name, 'manage_options', CONSTANTCONTACT_MAILMUNCH_SLUG, array($this, 'get_dashboard_html'), plugins_url( 'img/icon.png', __FILE__ ), 104.786);
-
+		
 		add_submenu_page( CONSTANTCONTACT_MAILMUNCH_SLUG, $this->integration_name, 'Forms', 'manage_options', CONSTANTCONTACT_MAILMUNCH_SLUG, array($this, 'get_dashboard_html') );
+		
+		$landingPagesEnabled = get_option(CONSTANTCONTACT_MAILMUNCH_PREFIX. '_landing_pages_enabled');
+		if (empty($landingPagesEnabled) || $landingPagesEnabled == 'yes') {
+			add_submenu_page( CONSTANTCONTACT_MAILMUNCH_SLUG, $this->integration_name. ' Landing Pages', 'Landing Pages', 'manage_options', 'edit.php?post_type='. CONSTANTCONTACT_MAILMUNCH_POST_TYPE );
+		}
+		
+		add_submenu_page( CONSTANTCONTACT_MAILMUNCH_SLUG, $this->integration_name. ' Autoresponders', 'Autoresponders', 'manage_options', CONSTANTCONTACT_MAILMUNCH_SLUG. '-autoresponders', array($this, 'autoresponders_page') );
 		add_submenu_page( CONSTANTCONTACT_MAILMUNCH_SLUG, $this->integration_name. ' Settings', 'Settings', 'manage_options', CONSTANTCONTACT_MAILMUNCH_SLUG. '-settings', array($this, 'settings_page') );
 	}
 
@@ -273,8 +292,52 @@ class Constantcontact_Mailmunch_Admin {
 		$this->initiate_api();
 		if ($_POST) {
 			$this->mailmunch_api->setSetting('auto_embed', $_POST['auto_embed']);
+			$this->mailmunch_api->setSetting('landing_pages_enabled', $_POST['landing_pages_enabled']);
 		}
 		require_once(plugin_dir_path(__FILE__) . 'partials/constantcontact-mailmunch-settings.php');
+	}
+	
+	/**
+	 * Autoresponders Page
+	 *
+	 * @since    3.0.7
+	 */
+	public function autoresponders_page() {
+		$this->initiate_api();
+		$currentStep = 'autoresponders';
+		require_once(plugin_dir_path( __FILE__ ) . 'partials/constantcontact-mailmunch-tabs.php');
+		require_once(plugin_dir_path( __FILE__ ) . 'partials/constantcontact-mailmunch-autoresponders.php');
+	}
+	
+	/**
+	 * Dashboard Widget
+	 *
+	 * @since    3.0.0
+	 */
+	public function dashboard_setup() {
+		add_meta_box( CONSTANTCONTACT_MAILMUNCH_PREFIX. '_dashboard_widget', 'Constant Contact Forms by MailMunch', array($this , 'dashboard_widget'), 'dashboard', 'normal', 'high');
+	}
+
+	/**
+	 * Dashboard Widget
+	 *
+	 * @since    3.0.0
+	 */
+	public function dashboard_widget() {
+		$landingPagesEnabled = get_option(CONSTANTCONTACT_MAILMUNCH_PREFIX. '_landing_pages_enabled');
+		$html = '<div class="mailmunch-dash-widget">';
+		$html .= '<div class="mailmunch-dash-widget-inner">';
+		$html .= '<p>Welcome to Constant Contact Forms by MailMunch! The #1 plugin to grow your Constant Contact email list.</p>';
+		$html .= '<div>';
+		$html .= '<a class="mailmunch-dash-option" href="'. admin_url('admin.php?page='.CONSTANTCONTACT_MAILMUNCH_SLUG) .'"><span class="dashicons dashicons-editor-table"></span><span class="mailmunch-dash-text">Forms & Popups</span></a>';
+		if (empty($landingPagesEnabled) || $landingPagesEnabled == 'yes') {
+			$html .= '<a class="mailmunch-dash-option" href="'. admin_url('edit.php?post_type='.CONSTANTCONTACT_MAILMUNCH_POST_TYPE) .'"><span class="dashicons dashicons-admin-page"></span><span class="mailmunch-dash-text">Landing Pages</span></a>';
+		}
+		$html .= '<a class="mailmunch-dash-option" href="'. admin_url('admin.php?page='.CONSTANTCONTACT_MAILMUNCH_SLUG.'-autoresponders') .'"><span class="dashicons dashicons-email-alt"></span><span class="mailmunch-dash-text">Autoresponders</span></a>';
+		$html .= '</div>';
+		$html .= '</div>';
+		$html .= '</div>';
+		echo $html;
 	}
 
 	/**
@@ -316,6 +379,8 @@ class Constantcontact_Mailmunch_Admin {
 
 					$this->mailmunch_api->createIntegration($accessToken, $_POST['list_id']);
 				}
+				$currentStep = 'forms';
+				require_once(plugin_dir_path( __FILE__ ) . 'partials/constantcontact-mailmunch-tabs.php');
 				require_once(plugin_dir_path( __FILE__ ) . 'partials/constantcontact-mailmunch-admin-display.php');
 		}
 

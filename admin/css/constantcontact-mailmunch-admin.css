@@ -403,3 +403,141 @@ label.mailmunch-form-label {
 .mailmunch-review-notice .mailmunch-buttons a {
   margin-right: 10px;
 }
+
+.mailmunch-landing-page {
+  padding: 3px 3px 0px;
+  border: 1px solid #CCC;
+  display: inline-block;
+  cursor: pointer;
+  margin-right: 10px;
+  margin-bottom: 10px;
+  opacity: 0.7;
+  width: 250px;
+  height: 278px;
+  text-decoration: none;
+}
+
+.mailmunch-landing-page .page-image img {
+  cursor: pointer;
+}
+
+.mailmunch-landing-page .page-image {
+  position: relative;
+  line-height: 0;
+  width: 250px;
+  height: 250px;
+  text-align: center;
+}
+
+.mailmunch-landing-page .page-name {
+  color: #444;
+  text-align: center;
+  padding: 5px;
+  font-size: 13px;
+  max-height: 18px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.mailmunch-landing-page.active {
+  background-color: #0085ba;
+  opacity: 1;
+}
+
+.mailmunch-landing-page.active .page-name {
+  color: #FFF;
+  font-weight: bold;
+}
+
+.mailmunch-landing-page:not(.active):hover {
+  background-color: #EEE;
+  opacity: 1;
+}
+
+.mailmunch-landing-page .page-hover {
+  display: none;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.7);
+  position: absolute;
+  left: 0px;
+  top: 0px;
+}
+
+.mailmunch-landing-page.active:hover .page-hover {
+  display: block;
+}
+
+.mailmunch-landing-page.active .page-hover .mailmunch-edit-page {
+  margin-top: 100px;
+}
+
+.mailmunch-landing-page img {
+  width: 250px;
+  height: 250px;
+}
+
+.mailmunch-landing-page.new-landing-page .page-image .dashicons-plus-alt {
+  font-size: 50px;
+  width: 50px;
+  height: 50px;
+  color: #999;
+  margin-top: 95px;
+}
+
+.mailmunch-landing-page.new-landing-page .new-page-title {
+  color: #999;
+  margin-top: 15px;
+}
+
+
+/* Dashboard Widget */
+.mailmunch-dash-widget {
+  color: #FFF;
+  background: url('../img/dashboard.jpg');
+  background-size: cover;
+}
+
+.mailmunch-dash-widget-inner {
+  padding: 20px 20px 30px;
+  background: rgba(0,0,0,0.5);
+  text-align: center;
+}
+
+.mailmunch-dash-widget-inner p {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.mailmunch-dash-option {
+  display: block;
+  width: 200px;
+  height: 35px;
+  vertical-align: middle;
+  border: 1px solid #EEE;
+  border-radius: 10px;
+  background-color: #FFF;
+  text-align: left;
+  padding: 10px 20px;
+  margin: 0 auto 15px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.mailmunch-dash-option:hover {
+  border: 1px solid #CCC;
+}
+
+.mailmunch-dash-option .dashicons {
+  font-size: 35px;
+  width: 35px;
+  height: 35px;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+
+.mailmunch-dash-option .mailmunch-dash-text {
+
+}

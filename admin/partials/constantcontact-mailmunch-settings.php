@@ -1,5 +1,8 @@
 <form method="POST" id="mailmunch-settings">
-<?php $autoEmbed = $this->mailmunch_api->getSetting('auto_embed'); ?>
+  <?php
+    $autoEmbed = $this->mailmunch_api->getSetting('auto_embed');
+    $landingPagesEnabled = $this->mailmunch_api->getSetting('landing_pages_enabled');
+  ?>
 <div id="poststuff" class="wrap">
   <div id="post-body" class="metabox-holder columns-2">
     <div id="post-body-content">
@@ -18,6 +21,18 @@
               <select name="auto_embed">
                 <option value="yes"<?php if ($autoEmbed == 'yes' || empty($autoEmbed)) echo "selected=\"selected\""; ?>>Yes</option>
                 <option value="no"<?php if ($autoEmbed == 'no') echo "selected=\"selected\""; ?>>No</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td class="inside-container" width="30%">
+              <h3>Enable Landing Pages</h3>
+              <p>If enabled, you will be able to use MailMunch landing pages and create pages from within your Wordpress admin.</p>
+            </td>
+            <td class="setting">
+              <select name="landing_pages_enabled">
+                <option value="yes"<?php if ($landingPagesEnabled == 'yes' || empty($landingPagesEnabled)) echo "selected=\"selected\""; ?>>Yes</option>
+                <option value="no"<?php if ($landingPagesEnabled == 'no') echo "selected=\"selected\""; ?>>No</option>
               </select>
             </td>
           </tr>
