@@ -145,7 +145,10 @@
           if (!data.success) {
             $('.signup-alert').html(data.message).show();
           } else {
-            window.location.reload();
+            if (typeof mailmunchTrack != 'undefined') {
+              mailmunchTrack.track_all('CompleteRegistration');
+            }
+            setTimeout(function() { window.location.reload();	}, 500);
           }
         },
         error: function(data) {

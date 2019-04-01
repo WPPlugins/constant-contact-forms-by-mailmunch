@@ -2,8 +2,8 @@
 Contributors: mailmunch, lizgannes
 Tags: constant contact, constant contact form, constant contact newsletter, constant contact signup, constant contact signup form, constant contact widget, constantcontact, constant contact subscribe
 Requires at least: 3.0.1
-Tested up to: 4.8
-Stable tag: 2.0.7
+Tested up to: 5.1
+Stable tag: 2.0.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,7 +13,7 @@ The #1 Constant Contact plugin to get more email subscribers. Easily add Constan
 
 > Constant Contact Forms by MailMunch allows you to painlessly add Constant Contact sign up forms to your WordPress site. The form captures the lead and sends it to specific Constant Contact lists automatically. You can set it to no op-in, opt-in, or double opt-in. You can add forms to posts, pages or sidebar, and also open it as a popup or top bar. Simply sign up and connect your Constant Contact account into the plugin admin settings and it will pull in all your Constant Contact lists. From there you can choose the lists you want to make forms for.
 
-What is [Constant Contact](http://www.constantcontact.com/)? Constant Contact is one of the best email marketing tools. Signup up and see for yourself!
+What is [Constant Contact](http://www.constantcontact.com?pn=mailmunch)? Constant Contact is one of the best email marketing tools. Signup up and see for yourself!
 
 [vimeo http://vimeo.com/117103275]
 
@@ -67,12 +67,12 @@ If you are using Wordpress v3.0 or higher, you can use the short-code given duri
 == Frequently Asked Questions ==
 
 = What in the world is Constant Contact? =
-[Constant Contact](http://www.constantcontact.com/email-marketing2/overview) is full of useful, powerful email marketing features that are easy to use whether you're an email marketing expert, or a small business just getting started.
+[Constant Contact](http://www.constantcontact.com?pn=mailmunch) is full of useful, powerful email marketing features that are easy to use whether you're an email marketing expert, or a small business just getting started.
 
-To learn more, just check out: [Constant Contact](http://www.constantcontact.com/email-marketing2/overview)
+To learn more, just check out: [Constant Contact](http://www.constantcontact.com?pn=mailmunch)
 
 = Do I need to have a Constant Contact Account? =
-Yes, you can register for one for free at [Constant Contact](http://www.constantcontact.com/ "Constant Contact Signup").
+Yes, you can register for one for free at [Constant Contact](http://www.constantcontact.com?pn=mailmunch "Constant Contact Signup").
 
 = Do I need a MailMunch account? =
 You will need a MailMunch account if you want to use any of our premium features. It's 100% free to sign up and you can have unlimited Constant Contact forms for free.
