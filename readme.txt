@@ -2,8 +2,8 @@
 Contributors: mailmunch, lizgannes
 Tags: constant contact, constant contact form, constant contact newsletter, constant contact signup, constant contact signup form, constant contact widget, constantcontact, constant contact subscribe
 Requires at least: 3.0.1
-Tested up to: 5.1
-Stable tag: 2.0.8
+Tested up to: 5.3
+Stable tag: 2.0.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 

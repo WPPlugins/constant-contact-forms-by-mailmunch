@@ -3,7 +3,7 @@
 /**
  * Provide a autoresponders admin area view for the plugin
  *
- * @link       http://www.mailmunch.co
+ * @link       http://www.mailmunch.com
  * @since      3.0.7
  *
  * @package    Mailchimp_Mailmunch

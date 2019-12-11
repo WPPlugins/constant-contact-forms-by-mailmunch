@@ -3,7 +3,7 @@
 /**
  * Fired during plugin activation
  *
- * @link       http://www.mailmunch.co
+ * @link       http://www.mailmunch.com
  * @since      2.0.0
  *
  * @package    Constantcontact_Mailmunch
@@ -18,7 +18,7 @@
  * @since      2.0.0
  * @package    Constantcontact_Mailmunch
  * @subpackage Constantcontact_Mailmunch/includes
- * @author     MailMunch <info@mailmunch.co>
+ * @author     MailMunch <info@mailmunch.com>
  */
 class Constantcontact_Mailmunch_Activator {
 

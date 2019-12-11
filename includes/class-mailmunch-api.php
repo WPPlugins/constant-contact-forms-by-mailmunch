@@ -257,7 +257,7 @@
       $this->requestType = 'post';
       return $this->ping('/users', array(
         'user' => array(
-          'email' => 'guest_' . uniqid() . '@mailmunch.co',
+          'email' => 'guest_' . uniqid() . '@mailmunch.com',
           'password' => uniqid(),
           'guest_user' => true,
           'referral' => $this->referral,

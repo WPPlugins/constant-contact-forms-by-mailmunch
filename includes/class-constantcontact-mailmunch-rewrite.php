@@ -3,7 +3,7 @@
 /**
  * The file that defines the rewrite rules for MailMunch lanidng pages
  *
- * @link       http://www.mailmunch.co
+ * @link       http://www.mailmunch.com
  * @since      3.0.0
  *
  */

@@ -8,7 +8,7 @@
  * registers the activation and deactivation functions, and defines a function
  * that starts the plugin.
  *
- * @link              http://www.mailmunch.co
+ * @link              http://www.mailmunch.com
  * @since             2.0.0
  * @package           Constantcontact_Mailmunch
  *
@@ -16,9 +16,9 @@
  * Plugin Name:       Constant Contact Forms by MailMunch
  * Plugin URI:        http://connect.constantcontact.com/integrations/mailmunch-email-list-builder
  * Description:       The Constant Contact plugin allows you to quickly and easily add signup forms for your Constant Contact lists. Popup, Embedded, Top Bar and a variety of different options available.
- * Version:           2.0.8
+ * Version:           2.0.9
  * Author:            MailMunch
- * Author URI:        http://www.mailmunch.co
+ * Author URI:        http://www.mailmunch.com
  * License:           GPL-2.0+
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain:       constantcontact-mailmunch

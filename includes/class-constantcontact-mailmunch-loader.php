@@ -3,7 +3,7 @@
 /**
  * Register all actions and filters for the plugin
  *
- * @link       http://www.mailmunch.co
+ * @link       http://www.mailmunch.com
  * @since      2.0.0
  *
  * @package    Constantcontact_Mailmunch
@@ -19,7 +19,7 @@
  *
  * @package    Constantcontact_Mailmunch
  * @subpackage Constantcontact_Mailmunch/includes
- * @author     MailMunch <info@mailmunch.co>
+ * @author     MailMunch <info@mailmunch.com>
  */
 class Constantcontact_Mailmunch_Loader {
 

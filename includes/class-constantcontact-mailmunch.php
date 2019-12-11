@@ -6,7 +6,7 @@
  * A class definition that includes attributes and functions used across both the
  * public-facing side of the site and the admin area.
  *
- * @link       http://www.mailmunch.co
+ * @link       http://www.mailmunch.com
  * @since      2.0.0
  *
  * @package    Constantcontact_Mailmunch
@@ -14,15 +14,15 @@
  */
 
 // Define some class constants.
-define( 'CONSTANTCONTACT_MAILMUNCH_URL', "http://wordpress.mailmunch.co" );
-define( 'CONSTANTCONTACT_MAILMUNCH_HOME_URL', "http://app.mailmunch.co" );
-define( 'CONSTANTCONTACT_MAILMUNCH_LANDING_PAGE_URL', "http://wordpress.mailmunch.co" );
+define( 'CONSTANTCONTACT_MAILMUNCH_URL', "http://wordpress.mailmunch.com" );
+define( 'CONSTANTCONTACT_MAILMUNCH_HOME_URL', "http://app.mailmunch.com" );
+define( 'CONSTANTCONTACT_MAILMUNCH_LANDING_PAGE_URL', "http://wordpress.mailmunch.com" );
 define( 'CONSTANTCONTACT_MAILMUNCH_PAGE_SERVICE_URL', "http://wordpress.page.co" );
 define( 'CONSTANTCONTACT_MAILMUNCH_SLUG', "constantcontact-mailmunch" );
 define( 'CONSTANTCONTACT_MAILMUNCH_PREFIX', 'cc_mm' );
 define( 'CONSTANTCONTACT_MAILMUNCH_POST_TYPE', 'mailmunch_page' );
 define( 'CONSTANTCONTACT_MAILMUNCH_PLUGIN_DIRECTORY', 'constant-contact-forms-by-mailmunch' );
-define( 'CONSTANTCONTACT_MAILMUNCH_VERSION', '2.0.8' );
+define( 'CONSTANTCONTACT_MAILMUNCH_VERSION', '2.0.9' );
 
 /**
  * The core plugin class.
@@ -36,7 +36,7 @@ define( 'CONSTANTCONTACT_MAILMUNCH_VERSION', '2.0.8' );
  * @since      2.0.0
  * @package    Constantcontact_Mailmunch
  * @subpackage Constantcontact_Mailmunch/includes
- * @author     MailMunch <info@mailmunch.co>
+ * @author     MailMunch <info@mailmunch.com>
  */
 class Constantcontact_Mailmunch {
 
