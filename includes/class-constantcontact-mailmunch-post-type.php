@@ -96,13 +96,13 @@ class Constantcontact_Mailmunch_Post_Type {
       $html .= '<div class="page-image">';
       $html .= '<img src="'. $landing_page->preview_url .'" />';
       $html .= '<div class="page-hover">';
-      $html .= '<a href="'. CONSTANTCONTACT_MAILMUNCH_URL. "/sso?token=". get_option(CONSTANTCONTACT_MAILMUNCH_PREFIX."_user_token"). "&next_url=". urlencode(CONSTANTCONTACT_MAILMUNCH_LANDING_PAGE_URL. "/sites/". get_option(CONSTANTCONTACT_MAILMUNCH_PREFIX."_site_id")."/landing_pages/". $landing_page->id ."/edit") .'" target="_blank" class="mailmunch-edit-page button button-primary button-large">Edit Page</a>';
+      $html .= '<a href="'. CONSTANTCONTACT_MAILMUNCH_URL_SECURED. "/sso?token=". get_option(CONSTANTCONTACT_MAILMUNCH_PREFIX."_user_token"). "&next_url=". urlencode(CONSTANTCONTACT_MAILMUNCH_LANDING_PAGE_URL. "/sites/". get_option(CONSTANTCONTACT_MAILMUNCH_PREFIX."_site_id")."/landing_pages/". $landing_page->id ."/edit") .'" target="_blank" class="mailmunch-edit-page button button-primary button-large">Edit Page</a>';
       $html .= '</div>';
       $html .= '</div>';
       $html .= '<div class="page-name">'. ($landing_page->name ? $landing_page->name : "Untitled") .'</div>';
       $html .= '</div>';
     }
-    $html .= '<a href="'. CONSTANTCONTACT_MAILMUNCH_URL. "/sso?token=". get_option(CONSTANTCONTACT_MAILMUNCH_PREFIX."_user_token"). "&next_url=". urlencode(CONSTANTCONTACT_MAILMUNCH_LANDING_PAGE_URL. "/sites/". get_option(CONSTANTCONTACT_MAILMUNCH_PREFIX."_site_id")."/landing_pages/new") .'" class="mailmunch-landing-page new-landing-page" target="_blank">';
+    $html .= '<a href="'. CONSTANTCONTACT_MAILMUNCH_URL_SECURED. "/sso?token=". get_option(CONSTANTCONTACT_MAILMUNCH_PREFIX."_user_token"). "&next_url=". urlencode(CONSTANTCONTACT_MAILMUNCH_LANDING_PAGE_URL. "/sites/". get_option(CONSTANTCONTACT_MAILMUNCH_PREFIX."_site_id")."/landing_pages/new") .'" class="mailmunch-landing-page new-landing-page" target="_blank">';
     $html .= '<div class="page-image">';
     $html .= '<span class="dashicons dashicons-plus-alt"></span>';
     $html .= '<div class="new-page-title">Create New Page</div>';

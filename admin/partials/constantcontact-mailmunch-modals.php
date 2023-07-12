@@ -74,7 +74,7 @@
       </form>
     </div>
 
-    <p>Forgot your password? <a href="<?php echo CONSTANTCONTACT_MAILMUNCH_URL; ?>/users/password/new" target="_blank">Click here</a> to retrieve it.</p>
+    <p>Forgot your password? <a href="<?php echo CONSTANTCONTACT_MAILMUNCH_URL_SECURED; ?>/users/password/new" target="_blank">Click here</a> to retrieve it.</p>
     <p>Don't have an account? <a id="show-sign-up" onclick="showSignUpForm();">Sign Up</a></p>
   </div>
 </div>

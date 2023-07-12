@@ -15,14 +15,15 @@
 
 // Define some class constants.
 define( 'CONSTANTCONTACT_MAILMUNCH_URL', "http://wordpress.mailmunch.com" );
-define( 'CONSTANTCONTACT_MAILMUNCH_HOME_URL', "http://app.mailmunch.com" );
-define( 'CONSTANTCONTACT_MAILMUNCH_LANDING_PAGE_URL', "http://wordpress.mailmunch.com" );
+define( 'CONSTANTCONTACT_MAILMUNCH_URL_SECURED', "https://wordpress.mailmunch.com" );
+define( 'CONSTANTCONTACT_MAILMUNCH_HOME_URL', "https://app.mailmunch.com" );
+define( 'CONSTANTCONTACT_MAILMUNCH_LANDING_PAGE_URL', "https://wordpress.mailmunch.com" );
 define( 'CONSTANTCONTACT_MAILMUNCH_PAGE_SERVICE_URL', "http://wordpress.page.co" );
 define( 'CONSTANTCONTACT_MAILMUNCH_SLUG', "constantcontact-mailmunch" );
 define( 'CONSTANTCONTACT_MAILMUNCH_PREFIX', 'cc_mm' );
 define( 'CONSTANTCONTACT_MAILMUNCH_POST_TYPE', 'mailmunch_page' );
 define( 'CONSTANTCONTACT_MAILMUNCH_PLUGIN_DIRECTORY', 'constant-contact-forms-by-mailmunch' );
-define( 'CONSTANTCONTACT_MAILMUNCH_VERSION', '2.0.9' );
+define( 'CONSTANTCONTACT_MAILMUNCH_VERSION', '2.0.10' );
 
 /**
  * The core plugin class.
