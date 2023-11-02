@@ -61,7 +61,7 @@
       $.ajax({
         url: ajaxurl,
         type: 'POST',
-        data: {action: 'delete_widget', widget_id: $(this).data('widget-id')},
+        data: {action: 'delete_widget', widget_id: $(this).data('widget-id'), nonce: mailmunch_nonces.delete_widget},
         dataType: 'json',
         success: function(data) {
           if (data.success) {
@@ -83,7 +83,7 @@
       $.ajax({
         url: ajaxurl,
         type: 'POST',
-        data: {action: 'change_email_status', email_status: $(this).data('email-status'), email_id: $(this).data('email-id')},
+        data: {action: 'change_email_status', email_status: $(this).data('email-status'), email_id: $(this).data('email-id'), nonce: mailmunch_nonces.change_email_status},
         dataType: 'json',
         success: function(data) {
           if (data.success) {
@@ -105,7 +105,7 @@
       $.ajax({
         url: ajaxurl,
         type: 'POST',
-        data: {action: 'delete_email', email_id: $(this).data('email-id')},
+        data: {action: 'delete_email', email_id: $(this).data('email-id'), nonce: mailmunch_nonces.delete_email},
         dataType: 'json',
         success: function(data) {
           if (data.success) {

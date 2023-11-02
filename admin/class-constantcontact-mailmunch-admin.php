@@ -110,6 +110,17 @@ class Constantcontact_Mailmunch_Admin {
 
 		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/constantcontact-mailmunch-admin.js', array( 'jquery' ), $this->version, false );
 
+		// Register the new script
+		wp_register_script( 'mailchimp_mailmunch_script', plugin_dir_url( __FILE__ ) . 'js/constantcontact-mailmunch-admin.js', array( 'jquery' ), $this->version, false );
+		// enqueue it
+    wp_enqueue_script( 'mailchimp_mailmunch_script' );
+		// localize it for ajax calls
+		wp_localize_script( 'mailchimp_mailmunch_script', 'mailmunch_nonces', array(
+			'delete_widget' => wp_create_nonce('mailmunch_delete_widget'),
+			'change_email_status' => wp_create_nonce('mailmunch_change_email_status'),
+			'delete_email' => wp_create_nonce('mailmunch_delete_email'),
+		));
+
 	}
 
 	public function sign_up() {
@@ -129,20 +140,35 @@ class Constantcontact_Mailmunch_Admin {
 	}
 
 	public function delete_widget() {
-		$this->initiate_api();
-		echo json_encode($this->mailmunch_api->deleteWidget($_POST['widget_id']));
-		exit;
+		// Check if nonce is set and valid and if the current user has 'manage_options' capability (typically administrators).
+    if ( isset($_POST['nonce']) && wp_verify_nonce($_POST['nonce'], 'mailmunch_delete_widget') && current_user_can('manage_options') ) {
+			$this->initiate_api();
+			echo json_encode($this->mailmunch_api->deleteWidget($_POST['widget_id']));
+    } else {
+			echo json_encode(array('error' => 'Permission denied.')); // Optionally, you can return an error message.
+    }
+    exit;
 	}
-	
+
 	public function change_email_status() {
-		$this->initiate_api();
-		echo json_encode($this->mailmunch_api->changeEmailStatus($_POST['email_id'], $_POST['email_status']));
+		// Check if nonce is set and valid and if the current user has 'manage_options' capability (typically administrators).
+		if ( isset($_POST['nonce']) && wp_verify_nonce($_POST['nonce'], 'mailmunch_change_email_status') && current_user_can('manage_options') ) {
+			$this->initiate_api();
+			echo json_encode($this->mailmunch_api->changeEmailStatus($_POST['email_id'], $_POST['email_status']));
+		} else {
+			echo json_encode(array('error' => 'Permission denied.')); // Optionally, you can return an error message.
+		}
 		exit;
 	}
-	
+
 	public function delete_email() {
-		$this->initiate_api();
-		echo json_encode($this->mailmunch_api->deleteEmail($_POST['email_id']));
+		// Check if nonce is set and valid and if the current user has 'manage_options' capability (typically administrators).
+		if ( isset($_POST['nonce']) && wp_verify_nonce($_POST['nonce'], 'mailmunch_delete_email') && current_user_can('manage_options') ) {
+			$this->initiate_api();
+			echo json_encode($this->mailmunch_api->deleteEmail($_POST['email_id']));
+		} else {
+			echo json_encode(array('error' => 'Permission denied.')); // Optionally, you can return an error message.
+		}
 		exit;
 	}
 
@@ -290,10 +316,18 @@ class Constantcontact_Mailmunch_Admin {
 	 */
 	public function settings_page() {
 		$this->initiate_api();
-		if ($_POST) {
-			$this->mailmunch_api->setSetting('auto_embed', $_POST['auto_embed']);
-			$this->mailmunch_api->setSetting('landing_pages_enabled', $_POST['landing_pages_enabled']);
-		}
+
+		// Add nonce check
+    if (isset($_POST['mailmunch_settings_nonce']) && wp_verify_nonce($_POST['mailmunch_settings_nonce'], 'mailmunch_settings_action')) {
+			// Nonce is valid; process the form data
+			if (isset($_POST['auto_embed'])) {
+				$this->mailmunch_api->setSetting('auto_embed', $_POST['auto_embed']);
+			}
+			if (isset($_POST['landing_pages_enabled'])) {
+				$this->mailmunch_api->setSetting('landing_pages_enabled', $_POST['landing_pages_enabled']);
+			}
+    }
+		
 		require_once(plugin_dir_path(__FILE__) . 'partials/constantcontact-mailmunch-settings.php');
 	}
 	

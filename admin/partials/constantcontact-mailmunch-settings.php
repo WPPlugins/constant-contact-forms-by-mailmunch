@@ -1,4 +1,5 @@
 <form method="POST" id="mailmunch-settings">
+  <?php wp_nonce_field('mailmunch_settings_action', 'mailmunch_settings_nonce'); ?>
   <?php
     $autoEmbed = $this->mailmunch_api->getSetting('auto_embed');
     $landingPagesEnabled = $this->mailmunch_api->getSetting('landing_pages_enabled');
