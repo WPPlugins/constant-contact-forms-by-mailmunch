@@ -400,7 +400,7 @@ class Constantcontact_Mailmunch_Admin {
 						update_option($var, $_POST['access_token']);
 					}
 				} else if (!get_option($this->mailmunch_api->getPrefix(). 'constantcontact_access_token') || !current_user_can('manage_options')) {
-					echo '<script>window.location.href="admin.php?page=mailchimp-mailmunch";</script>';
+					echo '<script>window.location.href="admin.php?page=constantcontact-mailmunch";</script>';
 					exit;
 				}
 
