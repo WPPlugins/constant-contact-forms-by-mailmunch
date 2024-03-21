@@ -396,7 +396,12 @@ class Constantcontact_Mailmunch_Admin {
 			case 'integrate':
 				$var = $this->mailmunch_api->getPrefix(). 'constantcontact_access_token';
 				if (isset($_POST['access_token'])) {
-					update_option($var, $_POST['access_token']);
+					if (wp_verify_nonce($_POST['constantcontact_mailmunch_form_nonce'], 'constantcontact_mailmunch_form_action') && current_user_can('manage_options')) {
+						update_option($var, $_POST['access_token']);
+					}
+				} else if (!get_option($this->mailmunch_api->getPrefix(). 'constantcontact_access_token') || !current_user_can('manage_options')) {
+					echo '<script>window.location.href="admin.php?page=mailchimp-mailmunch";</script>';
+					exit;
 				}
 
 				require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/constantcontact_api.php';

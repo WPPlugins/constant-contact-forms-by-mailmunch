@@ -56,7 +56,8 @@ class Constantcontact_Mailmunch_Public {
 	}
 
 	public function shortcode_form($atts) {
-		return "<div class='mailmunch-forms-short-code mailmunch-forms-widget-".$atts['id']."' style='display: none !important;'></div>";
+		$id = sanitize_text_field($atts['id']);
+		return "<div class='mailmunch-forms-short-code mailmunch-forms-widget-" . esc_attr($id) . "' style='display: none !important;'></div>";
 	}
 
 	/**

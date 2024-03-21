@@ -29,6 +29,8 @@
 	 * be doing this, we should try to minimize doing that in our own work.
 	 */
 
+  var nonces = mailmunch_nonces;
+
 	$(function() {
 	 	$("#connect-constantcontact").click(function() {
 	 		var width = 500;
@@ -61,7 +63,7 @@
       $.ajax({
         url: ajaxurl,
         type: 'POST',
-        data: {action: 'delete_widget', widget_id: $(this).data('widget-id'), nonce: mailmunch_nonces.delete_widget},
+        data: {action: 'delete_widget', widget_id: $(this).data('widget-id'), nonce: nonces.delete_widget},
         dataType: 'json',
         success: function(data) {
           if (data.success) {
@@ -83,7 +85,7 @@
       $.ajax({
         url: ajaxurl,
         type: 'POST',
-        data: {action: 'change_email_status', email_status: $(this).data('email-status'), email_id: $(this).data('email-id'), nonce: mailmunch_nonces.change_email_status},
+        data: {action: 'change_email_status', email_status: $(this).data('email-status'), email_id: $(this).data('email-id'), nonce: nonces.change_email_status},
         dataType: 'json',
         success: function(data) {
           if (data.success) {
@@ -105,7 +107,7 @@
       $.ajax({
         url: ajaxurl,
         type: 'POST',
-        data: {action: 'delete_email', email_id: $(this).data('email-id'), nonce: mailmunch_nonces.delete_email},
+        data: {action: 'delete_email', email_id: $(this).data('email-id'), nonce: nonces.delete_email},
         dataType: 'json',
         success: function(data) {
           if (data.success) {
