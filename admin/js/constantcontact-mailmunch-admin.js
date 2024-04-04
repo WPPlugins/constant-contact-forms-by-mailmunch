@@ -79,7 +79,7 @@
       })
       return false;
     })
-		
+
 		$('.change-email-status').click(function() {
       if (!confirm('Are you sure you want to change the status for this email?')) return false;
       $.ajax({
@@ -101,7 +101,7 @@
       })
       return false;
     })
-		
+
 		$('.delete-email').click(function() {
       if (!confirm('Are you sure you want to delete this email?')) return false;
       $.ajax({
@@ -133,6 +133,7 @@
         site_name: $(this).find('input[name=site_name]').val(),
         site_url: $(this).find('input[name=site_url]').val(),
         action: 'sign_up',
+        mailmunch_signup_nonce: nonces.sign_up
       };
 
       $.ajax({
@@ -167,6 +168,7 @@
         email: $(this).find('input[name=email]').val(),
         password: $(this).find('input[name=password]').val(),
         action: 'sign_in',
+        mailmunch_signin_nonce: nonces.sign_in // Add nonce for sign-in action
       };
 
       $.ajax({

@@ -26,42 +26,33 @@ class ConstantcontactApi
     }
 
     /**
-     * Performs the underlying HTTP request. Not very exciting
-     * @param  string $method The API method to be called
-     * @param  array  $args   Assoc array of parameters to be passed
-     * @return array          Assoc array of decoded result
-     */
-    private function makeRequest($method, $timeout = 10)
-    {
-        $url = $this->api_endpoint.'/'.$method. '?api_key='. $this->api_key;
+     * Performs the underlying HTTP request.
+     * @param string $method The API method to be called
+     * @param int $timeout Timeout for the request in seconds
+     * @return array|bool Assoc array of decoded result or false on failure
+    */
+    private function makeRequest($method, $timeout = 10) {
+    $url = $this->api_endpoint . '/' . $method . '?api_key=' . $this->api_key;
 
-        if (function_exists('curl_init') && function_exists('curl_setopt')) {
-            $ch = curl_init();
-            curl_setopt($ch, CURLOPT_URL, $url);
-            curl_setopt($ch, CURLOPT_HTTPHEADER, array(
-                'Content-Type: application/json',
-                'Authorization: Bearer '. $this->access_token
-            ));
-            curl_setopt($ch, CURLOPT_USERAGENT, 'PHP-MCAPI/2.0');
-            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-            curl_setopt($ch, CURLOPT_TIMEOUT, $timeout);
-            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, $this->verify_ssl);
-            $result = curl_exec($ch);
-            curl_close($ch);
-        } else {
-            $result    = file_get_contents($url, null, stream_context_create(array(
-                'http' => array(
-                    'protocol_version' => 1.1,
-                    'user_agent'       => 'PHP-MCAPI/2.0',
-                    'method'           => 'POST',
-                    'header'           => "Content-type: application/json\r\n".
-                                          "Authorization: Bearer ". $this->access_token. "\r\n".
-                                          "Connection: close\r\n" .
-                                          "Content-length: " . strlen($json_data) . "\r\n"
-                ),
-            )));
-        }
+    $args = array(
+        'headers' => array(
+            'Content-Type' => 'application/json',
+            'Authorization' => 'Bearer ' . $this->access_token,
+        ),
+        'user-agent' => 'PHP-MCAPI/2.0',
+        'timeout' => $timeout,
+        'sslverify' => $this->verify_ssl,
+    );
 
-        return $result ? json_decode($result, true) : false;
+    $response = wp_remote_get($url, $args);
+
+    if (is_wp_error($response)) {
+        return false;
     }
+
+    $body = wp_remote_retrieve_body($response);
+    return json_decode($body, true);
+    
+    }
+    
 }

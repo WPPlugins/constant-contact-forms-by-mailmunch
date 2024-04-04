@@ -112,8 +112,8 @@ class Constantcontact_Mailmunch_Sidebar_Widget extends WP_Widget {
    */
   public function update( $new_instance, $old_instance ) {
     $instance = array();
-    $instance['title'] = ( ! empty( $new_instance['title'] ) ) ? strip_tags( $new_instance['title'] ) : '';
-    $instance['form_id'] = ( ! empty( $new_instance['form_id'] ) ) ? strip_tags( $new_instance['form_id'] ) : '';
+    $instance['title'] = ( ! empty( $new_instance['title'] ) ) ? wp_strip_all_tags( $new_instance['title'] ) : '';
+    $instance['form_id'] = ( ! empty( $new_instance['form_id'] ) ) ? wp_strip_all_tags( $new_instance['form_id'] ) : '';
 
     return $instance;
   }

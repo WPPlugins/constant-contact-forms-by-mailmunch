@@ -117,6 +117,6 @@ class AddContacts extends Component
                 }
             }
         }
-        return json_encode($this);
+        return wp_json_encode($this);
     }
 }

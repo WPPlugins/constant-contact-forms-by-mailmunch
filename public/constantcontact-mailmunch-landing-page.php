@@ -27,7 +27,7 @@ function parse_shortcodes($html) {
     foreach ($shortcodes as $shortcode) {
       $parsedShortcodeHtml = do_shortcode($shortcode);
       if (!empty($parsedShortcodeHtml)) {
-        $jsonEncodedShortcodeHtml = json_encode($parsedShortcodeHtml);
+        $jsonEncodedShortcodeHtml = wp_json_encode($parsedShortcodeHtml);
         $html = str_replace($shortcode, substr($jsonEncodedShortcodeHtml, 1, -1), $html);
       }
     }

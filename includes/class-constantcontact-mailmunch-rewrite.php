@@ -59,14 +59,27 @@ class Constantcontact_Mailmunch_Rewrite {
 
     // Lets make sure the slug is really unique:
     $check_sql = "SELECT post_name FROM $wpdb->posts WHERE post_name = %s AND ID != %d LIMIT 1";
-    $post_name_check = $wpdb->get_var($wpdb->prepare($check_sql, $slug, $post_ID));
+    $post_name_check = $wpdb->get_var(
+      $wpdb->prepare(
+          "SELECT post_name FROM $wpdb->posts WHERE post_name = %s AND ID != %d LIMIT 1",
+          $slug,
+          $post_ID
+      )
+   );
+    
 
     if ($post_name_check || in_array($slug, $feeds)) {
       $suffix = 2;
 
       do {
         $alt_post_name = substr($slug, 0, 200 - (strlen($suffix) + 1)) . "-$suffix";
-        $post_name_check = $wpdb->get_var($wpdb->prepare($check_sql, $alt_post_name, $post_ID));
+        $post_name_check = $wpdb->get_var(
+          $wpdb->prepare(
+              "SELECT post_name FROM $wpdb->posts WHERE post_name = %s AND ID != %d LIMIT 1",
+              $alt_post_name,
+              $post_ID
+          )
+        );
         $suffix++;
       } while ($post_name_check);
 

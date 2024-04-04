@@ -398,7 +398,7 @@
       $type = $this->requestType;
       $url = $this->base_url. $path;
 
-      $parsedUrl = parse_url($url);
+      $parsedUrl = wp_parse_url($url);
       $parseUrlQuery = isset($parsedUrl['query']) ? $parsedUrl['query'] : null;
       if (!empty($parseUrlQuery)) {
         $url .= '&version='. CONSTANTCONTACT_MAILMUNCH_VERSION;

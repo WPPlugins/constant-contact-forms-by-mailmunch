@@ -42,9 +42,13 @@
                 <div class="warning">You do not have a list on Constant Contact. Please create one and refresh this page.</div>
                 <?php } ?>
 
-                <div class="skip-link-container">
-                  <a id="skip-onboarding" href="<?php echo add_query_arg( array('step' => 'skip_onboarding') ); ?>">skip this and create a form</a>
-                </div>
+              <div class="skip-link-container">
+                <a 
+                  id="skip-onboarding" 
+                  href="<?php echo esc_url(add_query_arg(array('step' => 'skip_onboarding', 'nonce' => wp_create_nonce('skip_onboarding')))); ?>">
+                  skip this and create a form
+                </a>
+              </div>
               </div>
             </td>
           </tr>

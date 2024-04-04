@@ -127,9 +127,9 @@ class Constantcontact_Mailmunch_Public {
 		echo "<script type='text/javascript' data-cfasync='false'>";
 		echo "var _mmunch = {'front': false, 'page': false, 'post': false, 'category': false, 'author': false, 'search': false, 'attachment': false, 'tag': false};";
 		if (is_front_page() || is_home()) { echo "_mmunch['front'] = true;"; }
-		if (is_page()) { echo "_mmunch['page'] = true; _mmunch['pageData'] = ".json_encode($post_data).";"; }
-		if (is_single()) { echo "_mmunch['post'] = true; _mmunch['postData'] = ".json_encode($post_data)."; _mmunch['postCategories'] = ".json_encode(get_the_category())."; _mmunch['postTags'] = ".json_encode(get_the_tags())."; _mmunch['postAuthor'] = ".json_encode(array("name" => get_the_author_meta("display_name"), "ID" => get_the_author_meta("ID"))).";"; }
-		if (is_category()) { echo "_mmunch['category'] = true; _mmunch['categoryData'] = ".json_encode(get_category(get_query_var('cat'))).";"; }
+		if (is_page()) { echo "_mmunch['page'] = true; _mmunch['pageData'] = ".wp_json_encode($post_data).";"; }
+		if (is_single()) { echo "_mmunch['post'] = true; _mmunch['postData'] = ".wp_json_encode($post_data)."; _mmunch['postCategories'] = ".wp_json_encode(get_the_category())."; _mmunch['postTags'] = ".wp_json_encode(get_the_tags())."; _mmunch['postAuthor'] = ".wp_json_encode(array("name" => get_the_author_meta("display_name"), "ID" => get_the_author_meta("ID"))).";"; }
+		if (is_category()) { echo "_mmunch['category'] = true; _mmunch['categoryData'] = ".wp_json_encode(get_category(get_query_var('cat'))).";"; }
 		if (is_search()) { echo "_mmunch['search'] = true;"; }
 		if (is_author()) { echo "_mmunch['author'] = true;"; }
 		if (is_tag()) { echo "_mmunch['tag'] = true;"; }

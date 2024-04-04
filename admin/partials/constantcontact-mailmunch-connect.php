@@ -34,8 +34,13 @@
               </a>
 
               <div class="skip-link-container">
-                <a id="skip-onboarding" href="<?php echo add_query_arg( array('step' => 'skip_onboarding') ); ?>">skip this and create a form</a>
-              </div>
+                <a 
+                  id="skip-onboarding" 
+                  href="<?php echo esc_url(add_query_arg(array('step' => 'skip_onboarding', 'nonce' => wp_create_nonce('skip_onboarding')))); ?>">
+                  skip this and create a form
+                </a>
+            </div>
+              
             </td>
           </tr>
         </tbody>
